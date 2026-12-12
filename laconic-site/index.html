@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#003366">
+  <title>LACONIC · Pathology vision and language pretraining</title>
+  <meta name="description" content="LACONIC trains pathology vision and language models with 871K captioned pairs and 221M unlabeled tissue patches. Explore the method, figures and evaluation results.">
+  <meta name="author" content="Hanlin Long, Zhao CHEN, Caleb Chen Cao, Lei Chen">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-north" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-cite" viewBox="0 0 24 24"><path d="M10 5H3v8h5c0 2.4-1.4 4.1-4 5l1 2c3.3-1 5-3.6 5-7zm11 0h-7v8h5c0 2.4-1.4 4.1-4 5l1 2c3.3-1 5-3.6 5-7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H5a2 2 0 0 0-2 2v10h2"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap nav-row">
+      <a href="#top" class="wordmark"><img src="assets/mark.svg" width="35" height="35" alt="">LACONIC</a>
+      <nav id="site-nav" aria-label="Main">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+      </nav>
+      <a class="venue" href="https://aaai.org/conference/aaai/aaai-27/" target="_blank" rel="noopener">AAAI 2027 <svg class="icon" aria-hidden="true"><use href="#i-north"/></svg></a>
+      <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+    <section id="overview" aria-label="Paper overview">
+      <div class="hero-band">
+        <div class="wrap hero">
+          <div class="hero-info">
+            <div class="eyebrow"><span></span>Computational pathology</div>
+            <h1><span class="title">LACONIC</span><span class="subtitle">Scaling up Pathology Visual-Language Pretraining Data with Numerous Images and Limited Captions</span></h1>
+            <ul class="authors" aria-label="Authors">
+              <li>Hanlin Long</li><li>Zhao CHEN</li><li>Caleb Chen Cao</li><li>Lei Chen</li>
+            </ul>
+            <div class="actions">
+              <a class="btn primary" href="#method">Explore the method<svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></a>
+              <a class="btn" href="#citation"><svg class="icon" aria-hidden="true"><use href="#i-cite"/></svg>Cite this work</a>
+            </div>
+          </div>
+          <figure class="tissue" aria-label="Illustrations of squamous cell carcinoma from Figure 1">
+            <div class="field">
+              <img class="mesh" src="assets/relations.svg" alt="">
+              <svg class="orbits" viewBox="0 0 600 480" aria-hidden="true">
+                <circle cx="324" cy="209" r="195"/><circle cx="324" cy="209" r="207" stroke-dasharray="1.5 6"/>
+                <circle cx="146" cy="326" r="114"/><circle cx="475" cy="360" r="90" stroke-dasharray="2 5"/>
+              </svg>
+              <div class="specimen s0 large"><img src="assets/tissue/keratinizing.webp" fetchpriority="high" width="1254" height="1254" alt="Keratinizing pattern with concentric pink whorls"></div>
+              <div class="specimen s1 small"><img src="assets/tissue/intermediate.webp" width="1254" height="1254" alt="Intermediate pattern with a mix of whorls and densely packed cells"></div>
+              <div class="specimen s2 medium"><img src="assets/tissue/nonkeratinizing.webp" width="1254" height="1254" alt="Nonkeratinizing pattern dominated by tightly packed purple cells"></div>
+              <svg class="connections" viewBox="0 0 600 480" aria-hidden="true">
+                <path class="under" d="m149 322 160-111 158 140"/>
+                <path d="m149 322 160-111 158 140"/>
+                <g><circle cx="149" cy="322" r="7"/><circle cx="309" cy="211" r="7"/><circle cx="467" cy="351" r="7"/></g>
+              </svg>
+            </div>
+            <figcaption class="tissue-nav">
+              <button class="round" data-turn="-1" type="button" aria-label="Previous tissue pattern"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+              <span class="pattern" aria-live="polite">Keratinizing SCC</span>
+              <button class="round" data-turn="1" type="button" aria-label="Next tissue pattern"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="numbers">
+        <dl class="wrap">
+          <div><dt>Captioned pairs</dt><dd>871<span>K</span></dd></div>
+          <div><dt>Unlabeled patches</dt><dd>221<span>M</span></dd></div>
+          <div><dt>Datasets</dt><dd>16</dd></div>
+          <div><dt>Zero-shot settings</dt><dd>17</dd></div>
+        </dl>
+      </div>
+      <div class="wrap intro section-pad">
+        <div class="prose">
+          <div class="eyebrow"><span></span>Motivation</div>
+          <h2>What can a nearby image tell us?</h2>
+          <p>Most pathology images come without a caption. One way to use them is to borrow descriptions from similar images. The difficulty is deciding how much to trust that resemblance.</p>
+          <p>The 3 tissue patterns above illustrate squamous cell carcinoma (SCC). The patches look different but share a diagnosis. Conversely, the lower pair in Figure 1 looks similar despite representing different diagnoses.</p>
+          <p>LACONIC uses relationships among images in a batch to guide learning when an individual caption is unreliable. We used it to train the Placonic models on 221 million unlabeled patches from 28,518 TCGA slides, alongside 871,337 captioned images from Quilt-1M and PathCap.</p>
+        </div>
+        <figure class="paper-figure">
+          <a class="zoom" href="assets/figures/motivation.png" data-figure aria-label="Enlarge figure 1"><img src="assets/figures/motivation.png" alt="Figure 1. Visual differences within a diagnosis and visual resemblance across diagnoses motivate graph filtering." loading="lazy" decoding="async"><span class="expand"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span></a><figcaption><b>Figure 1</b> The upper pair illustrates fragmentation. The lower pair illustrates oscillation. The graph on the right shows how relationships through intermediate patches can help.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="method" class="method section-pad">
+      <div class="wrap">
+        <div class="eyebrow"><span></span>Method</div>
+        <h2>From retrieved captions to a graph</h2>
+        <p class="lead">LACONIC stands for Low-frequency Graph-induced Canonical CLIP. A frozen visual encoder finds captions for unlabeled patches and provides a reference for how the patches relate to one another.</p>
+        <div class="method-grid">
+          <div class="steps" role="group" aria-label="Select a training stage">
+            <button class="step" type="button" data-stage="0" aria-pressed="true" aria-controls="stage0">
+              <span class="step-index">01</span><span><strong>Retrieve captions</strong><span class="explanation">UNI2-h finds 32 captioned neighbors for each unlabeled patch. Their captions are shuffled, joined and truncated to CLIP’s 77-token limit.</span></span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg>
+            </button>
+            <button class="step" type="button" data-stage="1" aria-pressed="false" aria-controls="stage1">
+              <span class="step-index">02</span><span><strong>Filter the graph</strong><span class="explanation">Each patch connects to its 5 closest neighbors in the batch. A spectral filter retains the smoother patterns and converts them into a canonical relational similarity (CRS) target.</span></span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg>
+            </button>
+            <button class="step" type="button" data-stage="2" aria-pressed="false" aria-controls="stage2">
+              <span class="step-index">03</span><span><strong>Train both encoders</strong><span class="explanation">CLIP learns image and text pairs. A Gromov–Wasserstein loss guides the relationships within each modality toward the filtered graph.</span></span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg>
+            </button>
+          </div>
+          <div class="stage-figures" aria-live="polite">
+            <figure class="paper-figure stage" id="stage0">
+              <a class="zoom" href="assets/figures/framework.png" data-figure aria-label="Enlarge figure 2a"><img src="assets/figures/framework.png" alt="Figure 2a. The frozen encoder supplies captions and relational supervision for CLIP." loading="lazy" decoding="async"><span class="expand"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span></a><figcaption><b>Figure 2a</b> Follow the top path for caption retrieval. The lower path reuses the same visual features to guide the two trainable encoders.</figcaption>
+            </figure>
+            <figure class="paper-figure stage" id="stage1">
+              <a class="zoom" href="assets/figures/graph.png" data-figure aria-label="Enlarge figure 2b"><img src="assets/figures/graph.png" alt="Figure 2b. Sparse neighborhoods, spectral filtering and the final similarity matrix." loading="lazy" decoding="async"><span class="expand"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span></a><figcaption><b>Figure 2b</b> Strong edges can connect distant patches through intermediate nodes. The filter suppresses rapid changes within neighborhoods. Warmer cells in the matrix indicate stronger relationships.</figcaption>
+            </figure>
+            <figure class="paper-figure stage" id="stage2">
+              <a class="zoom" href="assets/figures/training.png" data-figure aria-label="Enlarge figure 3"><img src="assets/figures/training.png" alt="Figure 3. The visual target guides the trainable image and text encoders through two GW losses." loading="lazy" decoding="async"><span class="expand"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span></a><figcaption><b>Figure 3</b> The upper branch builds a fixed target at each step. The two lower branches learn from CLIP and from separate comparisons of their similarity matrices with that target.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section-pad results" id="results">
+      <div class="eyebrow"><span></span>Results</div>
+      <h2>What changes with LACONIC?</h2>
+      <p class="lead">The controlled experiment measures the benefit of graph supervision. The remaining comparisons evaluate the resulting Placonic models on tissue patches, whole slides and pathology questions.</p>
+      <div class="switcher" role="group" aria-label="Select an evaluation">
+        <button type="button" data-bench="0" aria-controls="bench0" aria-pressed="true">Controlled study</button>
+        <button type="button" data-bench="1" aria-controls="bench1" aria-pressed="false">Field of view</button>
+        <button type="button" data-bench="2" aria-controls="bench2" aria-pressed="false">Whole slides</button>
+        <button type="button" data-bench="3" aria-controls="bench3" aria-pressed="false">PathMMU</button>
+      </div>
+      <div id="benchmarks" aria-live="polite">
+        <article class="bench" id="bench0">
+          <div class="findings">
+            <span class="small-label">Table 1</span>
+            <h3>Graph supervision improves both tasks</h3>
+            <p>LACONIC and PC-SL used the same 871K captioned pairs, 8.6M unlabeled patches and training schedule. The mean balanced accuracy rose from 66.6% to 69.8% when LACONIC added relational supervision.</p>
+          </div>
+          <div class="data-wrap">
+            <table>
+              <caption>Balanced accuracy (%)</caption>
+              <thead><tr><th scope="col">Method</th><th scope="col">SkinCancer</th><th scope="col">PatchCam</th><th scope="col">Mean</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Paired only</th><td>38.5</td><td>65.0</td><td>51.8</td></tr>
+                <tr><th scope="row">S-CLIP</th><td>48.7</td><td>59.6</td><td>54.2</td></tr>
+                <tr><th scope="row">SemiCLIP</th><td>52.2</td><td>66.3</td><td>59.3</td></tr>
+                <tr><th scope="row">PC-HL</th><td>63.8</td><td>68.5</td><td>66.2</td></tr>
+                <tr><th scope="row">PC-SL</th><td>62.4</td><td>70.7</td><td>66.6</td></tr>
+                <tr class="ours"><th scope="row">LACONIC</th><td>66.8</td><td>72.7</td><td>69.8</td></tr>
+              </tbody>
+            </table>
+            <p class="note">The paired baseline uses only the 871K captioned examples.</p>
+          </div>
+        </article>
+        <article class="bench" id="bench1">
+          <div class="findings">
+            <span class="small-label">Table 2</span>
+            <h3>Zero-shot transfer to tissue patches</h3>
+            <p>Placonic-B and Placonic-L had the highest mean balanced accuracy in their respective model size groups. On the 7 datasets outside TCGA, they averaged 64.8% and 65.4%.</p>
+          </div>
+          <div class="data-wrap">
+            <table>
+              <caption>Balanced accuracy (%)</caption>
+              <thead><tr><th scope="col">Model</th><th scope="col">Backbone</th><th scope="col">12-task mean</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">CONCH</th><td>ViT-B</td><td>58.4</td></tr>
+                <tr class="ours"><th scope="row">Placonic-B</th><td>ViT-B</td><td>62.8</td></tr>
+                <tr><th scope="row">MUSK</th><td>ViT-L</td><td>58.2</td></tr>
+                <tr><th scope="row">PathGen-L</th><td>ViT-L</td><td>59.1</td></tr>
+                <tr><th scope="row">KEEP</th><td>ViT-L</td><td>59.6</td></tr>
+                <tr class="ours"><th scope="row">Placonic-L</th><td>ViT-L</td><td>64.0</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Selected checkpoints. The mean covers 5 TCGA tasks and 7 external tasks.</p>
+          </div>
+        </article>
+        <article class="bench" id="bench2">
+          <div class="findings">
+            <span class="small-label">Table 3</span>
+            <h3>Zero-shot transfer to whole slides</h3>
+            <p>Placonic-L reached 69.6% mean balanced accuracy across 5 tasks. Four use TCGA slides. On BRACS, the external whole-slide task, Placonic-B reached 38.6% and Placonic-L reached 34.9%.</p>
+          </div>
+          <div class="data-wrap">
+            <table>
+              <caption>Balanced accuracy (%)</caption>
+              <thead><tr><th scope="col">Model</th><th scope="col">Backbone</th><th scope="col">BRACS</th><th scope="col">5-task mean</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">CONCH</th><td>ViT-B</td><td>27.7</td><td>47.5</td></tr>
+                <tr><th scope="row">KEP</th><td>ViT-B</td><td>38.0</td><td>50.0</td></tr>
+                <tr class="ours"><th scope="row">Placonic-B</th><td>ViT-B</td><td>38.6</td><td>58.5</td></tr>
+                <tr><th scope="row">PathGen-L</th><td>ViT-L</td><td>31.3</td><td>64.1</td></tr>
+                <tr><th scope="row">MUSK</th><td>ViT-L</td><td>33.7</td><td>66.9</td></tr>
+                <tr class="ours"><th scope="row">Placonic-L</th><td>ViT-L</td><td>34.9</td><td>69.6</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Selected checkpoints. BRACS appears in both the patch and whole-slide evaluations.</p>
+          </div>
+        </article>
+        <article class="bench" id="bench3">
+          <div class="findings">
+            <span class="small-label">Table 4</span>
+            <h3>Visual question answering</h3>
+            <p>Placonic-VLM connects a Placonic image encoder to Qwen3-14B. It scored 76.6% on the 744 Tiny questions and 71.9% across all 6,013 questions. The comparison measures the complete systems, whose training data and architectures vary.</p>
+          </div>
+          <div class="data-wrap">
+            <table>
+              <caption>Accuracy (%)</caption>
+              <thead><tr><th scope="col">System</th><th scope="col">Tiny</th><th scope="col">All</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Qwen3-VL-32B</th><td>62.2</td><td>59.3</td></tr>
+                <tr><th scope="row">PathGen-LLaVA</th><td>61.3</td><td>61.1</td></tr>
+                <tr><th scope="row">CPath-Omni</th><td>70.3</td><td>70.2</td></tr>
+                <tr><th scope="row">Human reference</th><td>70.3</td><td>—</td></tr>
+                <tr class="ours"><th scope="row">Placonic-VLM</th><td>76.6</td><td>71.9</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Human scores are available only on Tiny. Placonic-VLM exceeds that reference on EduContent, Atlas and the combined set, and trails it on PubMed.</p>
+          </div>
+        </article>
+      </div>
+      <div class="evidence">
+        <figure class="paper-figure">
+          <h3>How many captions are needed?</h3>
+          <a class="zoom" href="assets/figures/captions.png" data-figure aria-label="Enlarge figure 4"><img src="assets/figures/captions.png" alt="Figure 4. PatchCamelyon accuracy by the proportion of captions retained." loading="lazy" decoding="async"><span class="expand"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span></a><figcaption><b>Figure 4</b> With 20% of captions retained, LACONIC reached 63.3% balanced accuracy on PatchCamelyon, near the fully captioned reference of 65.0%. Shading shows variability across 5 random splits.</figcaption>
+        </figure>
+        <figure class="paper-figure">
+          <h3>What happens at larger scales?</h3>
+          <a class="zoom" href="assets/figures/scaling.png" data-figure aria-label="Enlarge figure 5"><img src="assets/figures/scaling.png" alt="Figure 5. Balanced accuracy across six measured training set sizes." loading="lazy" decoding="async"><span class="expand"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span></a><figcaption><b>Figure 5</b> The blue points show average balanced accuracy across 6 training volumes. It rises roughly linearly on the log scale shown. Training lasted 15 epochs at each size, so larger datasets also used more training steps.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="citation section-pad" id="citation">
+      <div class="wrap citation-grid">
+        <div>
+          <div class="eyebrow"><span></span>Citation</div>
+          <h2>Cite this work</h2>
+          <p>Hanlin Long, Zhao CHEN, Caleb Chen Cao and Lei Chen. AAAI 2027.</p>
+          <a class="text-link" href="laconic.bib" download><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg>Download BibTeX</a>
+        </div>
+        <div class="citation-box">
+          <div class="code-top"><span>BibTeX</span><button class="btn copy" type="button" id="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+          <pre><code id="bib">@inproceedings{long2027laconic,
+  title = {{LACONIC}: Scaling up Pathology Visual-Language Pretraining Data with Numerous Images and Limited Captions},
+  author = {Long, Hanlin and CHEN, Zhao and Cao, Caleb Chen and Chen, Lei},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year = {2027}
+}</code></pre>
+          <span role="status" class="copy-status"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <a href="#top" class="wordmark"><img src="assets/mark.svg" width="27" height="27" alt="">LACONIC</a>
+      <a class="top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+    </div>
+  </footer>
+  <dialog id="viewer" aria-labelledby="figure-description">
+    <div class="dialog-toolbar"><span id="figure-description"></span><div>
+      <a href="#" id="full-image" target="_blank" rel="noopener" class="round" aria-label="Open full resolution image"><svg class="icon" aria-hidden="true"><use href="#i-north"/></svg></a>
+      <button type="button" class="round" id="close" aria-label="Close enlarged figure" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div></div>
+    <div class="image-area"><img alt="" id="enlarged"></div>
+  </dialog>
+</body>
+</html>
