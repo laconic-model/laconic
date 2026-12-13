@@ -1,0 +1,19 @@
+{
+  "embed_dim": 512,
+  "kep_adapter": true,
+  "vision_cfg": {
+    "image_size": 224,
+    "layers": 12,
+    "width": 768,
+    "patch_size": 32
+  },
+  "text_cfg": {
+    "context_length": 256,
+    "hf_model_name": "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext",
+    "hf_tokenizer_name": "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext",
+    "hf_proj_type": "mlp",
+    "hf_proj_hidden_dim": 512,
+    "hf_proj_bias": true,
+    "hf_pooler_type": "cls_pooler"
+  }
+}

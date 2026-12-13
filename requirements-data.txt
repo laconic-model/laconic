@@ -1,0 +1,4 @@
+-r requirements.txt
+
+# Install FAISS separately to match the server's CUDA and PyTorch versions.
+# faiss-cpu is sufficient for local smoke tests.

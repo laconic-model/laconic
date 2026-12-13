@@ -1,0 +1,10 @@
+{
+  "tasks": {
+    "COAD": {"task_csv": "${LACONIC_WSI_METADATA_ROOT}/COAD.csv"},
+    "RCC": {"task_csv": "${LACONIC_WSI_METADATA_ROOT}/RCC.csv"},
+    "BRCA": {"task_csv": "${LACONIC_WSI_METADATA_ROOT}/BRCA.csv"},
+    "LUNG": {"task_csv": "${LACONIC_WSI_METADATA_ROOT}/LUNG.csv"},
+    "BRACS": {"task_csv": "${LACONIC_WSI_METADATA_ROOT}/BRACS.csv"}
+  }
+}
+

@@ -1,0 +1,53 @@
+{
+  "tasks": {
+    "CRC-100K": {
+      "data_source": "${LACONIC_FOV_ROOT}/CRC-100K",
+      "prompt_file": "${LACONIC_PROMPT_ROOT}/crc100k_prompts_all_per_class.json"
+    },
+    "CRC-MSI": {
+      "data_source": "${LACONIC_FOV_ROOT}/CRC-MSI",
+      "prompt_file": "${LACONIC_PROMPT_ROOT}/CRC-MSI_prompts_all_per_class.json"
+    },
+    "RenalCell": {
+      "data_source": "${LACONIC_FOV_ROOT}/RenalCell",
+      "prompt_file": "${LACONIC_PROMPT_ROOT}/RenalCell_prompts_all_per_class.json"
+    },
+    "Osteo": {
+      "data_source": "${LACONIC_FOV_ROOT}/Osteo",
+      "prompt_file": "${LACONIC_PROMPT_ROOT}/Osteo_prompts_all_per_class.json"
+    },
+    "TCGA-UT": {
+      "data_source": "${LACONIC_FOV_ROOT}/TCGA-UT",
+      "prompt_file": "${LACONIC_PROMPT_ROOT}/TCGA-UT_prompts_all_per_class.json"
+    },
+    "SICAP": {
+      "data_source": "${LACONIC_FOV_ROOT}/SICAP",
+      "prompt_file": "${LACONIC_PROMPT_ROOT}/sicap_prompts_all_per_class.json"
+    },
+    "BACH": {
+      "data_source": "${LACONIC_FOV_ROOT}/BACH",
+      "prompt_file": "${LACONIC_PROMPT_ROOT}/bach_prompts_all_per_class.json"
+    },
+    "SkinCancer": {
+      "data_source": "${LACONIC_FOV_ROOT}/SkinCancer",
+      "prompt_file": "${LACONIC_PROMPT_ROOT}/SkinCancer_prompts_all_per_class.json"
+    },
+    "Databiox": {
+      "data_source": "${LACONIC_FOV_ROOT}/Databiox",
+      "prompt_file": "${LACONIC_PROMPT_ROOT}/Databiox_prompts_all_per_class.json"
+    },
+    "PatchCamelyon": {
+      "data_source": "${LACONIC_FOV_ROOT}/PatchCamelyon",
+      "prompt_file": "${LACONIC_PROMPT_ROOT}/PCam_prompts_all_per_class.json"
+    },
+    "ColonPath": {
+      "data_source": "${LACONIC_FOV_ROOT}/ColonPath",
+      "prompt_file": "${LACONIC_PROMPT_ROOT}/ColonPath_prompts_all_per_class.json"
+    },
+    "BRACS": {
+      "data_source": "${LACONIC_FOV_ROOT}/BRACS",
+      "prompt_file": "${LACONIC_PROMPT_ROOT}/BRACS_prompts_all_per_class.json"
+    }
+  }
+}
+

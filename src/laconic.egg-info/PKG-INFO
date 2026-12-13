@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: laconic
+Version: 0.1.0
+Summary: LACONIC pathology visual-language pretraining
+Requires-Python: >=3.9

@@ -1,0 +1,20 @@
+{
+  "embed_dim": 512,
+  "kep_adapter": true,
+  "vision_cfg": {
+    "timm_model_name": "vit_base_patch16_224",
+    "timm_model_pretrained": false,
+    "timm_pool": "",
+    "timm_proj": "linear",
+    "image_size": 224
+  },
+  "text_cfg": {
+    "context_length": 256,
+    "hf_model_name": "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext",
+    "hf_tokenizer_name": "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext",
+    "hf_proj_type": "mlp",
+    "hf_proj_hidden_dim": 512,
+    "hf_proj_bias": true,
+    "hf_pooler_type": "cls_pooler"
+  }
+}

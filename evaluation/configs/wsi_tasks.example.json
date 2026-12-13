@@ -1,0 +1,45 @@
+{
+  "tasks": {
+    "COAD": {
+      "feature_root": "${LACONIC_WSI_FEATURE_ROOT}/COAD/placonic-b",
+      "csv_file": "${LACONIC_WSI_METADATA_ROOT}/COAD.csv",
+      "prompt_file": "${LACONIC_PROMPT_ROOT}/COAD_prompts_all_per_class.json",
+      "index_col": "slide_id",
+      "target_col": "label",
+      "label_map": {"REPLACE_WITH_DATASET_LABEL_0": 0, "REPLACE_WITH_DATASET_LABEL_1": 1}
+    },
+    "RCC": {
+      "feature_root": "${LACONIC_WSI_FEATURE_ROOT}/RCC/placonic-b",
+      "csv_file": "${LACONIC_WSI_METADATA_ROOT}/RCC.csv",
+      "prompt_file": "${LACONIC_PROMPT_ROOT}/RCC_prompts_all_per_class.json",
+      "index_col": "slide_id",
+      "target_col": "label",
+      "label_map": {"REPLACE_WITH_DATASET_LABEL_0": 0, "REPLACE_WITH_DATASET_LABEL_1": 1}
+    },
+    "BRCA": {
+      "feature_root": "${LACONIC_WSI_FEATURE_ROOT}/BRCA/placonic-b",
+      "csv_file": "${LACONIC_WSI_METADATA_ROOT}/BRCA.csv",
+      "prompt_file": "${LACONIC_PROMPT_ROOT}/BRCA_prompts_all_per_class.json",
+      "index_col": "slide_id",
+      "target_col": "label",
+      "label_map": {"REPLACE_WITH_DATASET_LABEL_0": 0, "REPLACE_WITH_DATASET_LABEL_1": 1}
+    },
+    "LUNG": {
+      "feature_root": "${LACONIC_WSI_FEATURE_ROOT}/LUNG/placonic-b",
+      "csv_file": "${LACONIC_WSI_METADATA_ROOT}/LUNG.csv",
+      "prompt_file": "${LACONIC_PROMPT_ROOT}/LUNG_prompts_all_per_class.json",
+      "index_col": "slide_id",
+      "target_col": "label",
+      "label_map": {"REPLACE_WITH_DATASET_LABEL_0": 0, "REPLACE_WITH_DATASET_LABEL_1": 1}
+    },
+    "BRACS": {
+      "feature_root": "${LACONIC_WSI_FEATURE_ROOT}/BRACS/placonic-b",
+      "csv_file": "${LACONIC_WSI_METADATA_ROOT}/BRACS.csv",
+      "prompt_file": "${LACONIC_PROMPT_ROOT}/BRACS_WSI_prompts_all_per_class.json",
+      "index_col": "slide_id",
+      "target_col": "label",
+      "label_map": {"REPLACE_WITH_DATASET_LABEL_0": 0, "REPLACE_WITH_DATASET_LABEL_1": 1}
+    }
+  }
+}
+
